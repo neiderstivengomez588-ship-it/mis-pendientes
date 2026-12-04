@@ -105,6 +105,8 @@ for r in range(3):
                 android:textSize="10sp" android:textStyle="bold" android:textColor="#A4636F"/>
             <TextView android:id="@+id/w_title{i}" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="3dp" android:textSize="13sp" android:textColor="#3B3236" android:maxLines="3" android:ellipsize="end"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end"
+                android:text="{'✿' if i % 2 == 0 else '✦'}" android:textSize="11sp" android:textColor="#B3A08C" android:alpha="0.7"/>
         </LinearLayout>'''
     cells += '\n    </LinearLayout>'
 
@@ -114,7 +116,7 @@ write('layout/widget_hoy.xml', f'''<?xml version="1.0" encoding="utf-8"?>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
         android:paddingStart="4dp" android:paddingEnd="2dp" android:layout_marginBottom="4dp">
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lo importante ✦"
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✿ Lo importante ✦"
                 android:textSize="19sp" android:textStyle="bold|italic" android:fontFamily="serif" android:textColor="#4A3A40"/>
             <TextView android:id="@+id/w_sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textSize="11sp" android:textColor="#8C7F84" android:maxLines="1" android:ellipsize="end"/>

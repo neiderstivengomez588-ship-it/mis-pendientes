@@ -264,7 +264,7 @@ body{background:
 .top h1::after{content:" ✦";font-style:normal;font-size:16px;color:var(--rose);vertical-align:super}
 .top .date{font-size:14px;color:var(--muted);font-weight:600}
 .iconbtn{border:0;background:var(--surface);box-shadow:var(--shadow);border-radius:16px}
-main{padding-bottom:calc(var(--tabh) + 120px)}
+main{padding-bottom:calc(var(--tabh) + 120px);position:relative;z-index:1}
 
 /* Barra de pestañas flotante */
 .tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:0;border-radius:28px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(140,90,100,.16);padding-bottom:0;max-width:640px;margin:0 auto}
@@ -369,6 +369,29 @@ h3.lbl{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:17px;col
 .postit.done{opacity:.55}
 .postit.done .pi-title{text-decoration:line-through;color:var(--done)}
 @media (max-width:520px){.postits{grid-template-columns:1fr 1fr;gap:12px}.postit{min-height:130px}.postit .pi-title{font-size:16px}}
+
+/* ✿ Florecitas y estrellitas ✦ */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;background-size:260px 260px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23F2CFC9'%3E%3Ccircle cx='40' cy='34' r='5'/%3E%3Ccircle cx='48' cy='40' r='5'/%3E%3Ccircle cx='45' cy='49' r='5'/%3E%3Ccircle cx='35' cy='49' r='5'/%3E%3Ccircle cx='32' cy='40' r='5'/%3E%3C/g%3E%3Ccircle cx='40' cy='42' r='3.4' fill='%23FBE7B8'/%3E%3Cg fill='%23E3DAF5'%3E%3Ccircle cx='190' cy='150' r='4'/%3E%3Ccircle cx='196.5' cy='155' r='4'/%3E%3Ccircle cx='194' cy='162.5' r='4'/%3E%3Ccircle cx='186' cy='162.5' r='4'/%3E%3Ccircle cx='183.5' cy='155' r='4'/%3E%3C/g%3E%3Ccircle cx='190' cy='157' r='2.6' fill='%23FBE7B8'/%3E%3Cpath d='M150 40 Q152 50 162 52 Q152 54 150 64 Q148 54 138 52 Q148 50 150 40Z' fill='%23F4D9A8'/%3E%3Cpath d='M60 190 Q61.5 197 68 198 Q61.5 199 60 206 Q58.5 199 52 198 Q58.5 197 60 190Z' fill='%23F2CFC9'/%3E%3Cpath d='M225 230 Q226 235 231 236 Q226 237 225 242 Q224 237 219 236 Q224 235 225 230Z' fill='%23D9E6F5'/%3E%3Ccircle cx='110' cy='120' r='2' fill='%23EFC6BF'/%3E%3Ccircle cx='240' cy='80' r='1.8' fill='%23D6CBEF'/%3E%3C/svg%3E")}
+.top h1::before{content:"✿ ";font-style:normal;font-size:18px;color:#EDB9B1;vertical-align:2px}
+.sec>h2::after{content:"✧";font-size:13px;color:#E7B6B0;margin-left:2px;font-family:"Nunito",sans-serif}
+.fold>summary::after{content:"✿";font-size:13px;color:#E7B6B0}
+.postit::after{content:"✿";position:absolute;right:10px;bottom:6px;font-size:15px;color:var(--adot);opacity:.85}
+.postit .pi-meta{padding-right:18px}
+.sh-head h2::after{content:" ✦";font-style:normal;font-size:15px;color:#E7B6B0;vertical-align:3px}
+.calnav h2::before{content:"✧ ";font-style:normal;color:#E7B6B0;font-size:16px}
+.hoytag::after{content:" ✦";color:#E7B6B0}
+.dp-head h2::after{content:" ✿";font-style:normal;font-size:16px;color:#E7B6B0}
+.note-title::placeholder{color:#D9C9CC}
+.nbchip::after{content:"✿";position:absolute;right:10px;top:4px;font-size:11px;color:var(--adot);opacity:.7}
+.nbchip small{margin-right:10px}
+.tabs button[aria-current=page] .pill{position:relative}
+.tabs button[aria-current=page] .pill::after{content:"✦";position:absolute;top:-5px;right:6px;font-size:10px;color:#E7B6B0}
+.fab::after{content:"✿";position:absolute;top:-6px;right:-4px;font-size:16px;color:#F4C7C0;text-shadow:0 1px 2px rgba(0,0,0,.08)}
+.empty::after{content:"✦ ✿ ✦";display:block;margin-top:8px;color:#E7B6B0;letter-spacing:6px;font-size:13px}
+.task.done .ttl::after{content:" ✿";color:#E7B6B0;text-decoration:none;display:inline-block}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.85)}}
+.top h1::after{display:inline-block;animation:twinkle 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.top h1::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1254,7 +1277,7 @@ function openPreview(items, ctx, raw){
       let c = Date.now();
       ok.forEach(it => S.tasks.push(normTask({...it, createdAt:c++})));
       save(); closeSheet(); refresh();
-      toast(ok.length > 1 ? `${ok.length} pendientes guardados` : 'Pendiente guardado');
+      toast(ok.length > 1 ? `${ok.length} pendientes guardados ✦` : 'Pendiente guardado ✦');
     }
   });
 }
@@ -1277,7 +1300,7 @@ function openEdit(id){
       const changedWhen = it.date !== t.date || it.time !== t.time || String(it.reminder || '') !== t.reminder;
       Object.assign(t, normTask({...t, ...it, id:t.id, done:t.done, doneAt:t.doneAt, doneDay:t.doneDay, noteLink:t.noteLink, createdAt:t.createdAt}));
       if (changedWhen) t.reminded = false;
-      save(); closeSheet(); refresh(); toast('Cambios guardados');
+      save(); closeSheet(); refresh(); toast('Cambios guardados ✿');
     } else if (x.dataset.x === 'del') {
       if (!delArmed) { delArmed = true; x.innerHTML = `${ic('trash', 18)} Toca otra vez para eliminar`; return; }
       unlinkFromNote(t); S.tasks = S.tasks.filter(z => z.id !== t.id); save(); closeSheet(); refresh(); if (barTask === t.id) hideBar(); toast('Pendiente eliminado');
@@ -1337,7 +1360,7 @@ function openConvert(){
     }
     S.tasks.push(t); flushNote(); save();
     closeSheet(); getSelection().removeAllRanges(); showLinkBar(t.id);
-    toast('Pendiente creado y vinculado a la nota');
+    toast('Pendiente creado y vinculado a la nota ✦');
   });
 }
 function openConfirm(title, msg, okLabel, onOk){
@@ -1417,7 +1440,7 @@ function togglePin(id){
   const t = getTask(id); if (!t) return;
   if (!t.pinned && pinnedCount(t.id) >= 3) { toast('Solo puedes fijar 3 tareas. Quita una primero.', 3000); return; }
   t.pinned = !t.pinned; save(); refresh();
-  toast(t.pinned ? 'Fijada: aparece en «Hoy»' : 'Ya no está fijada');
+  toast(t.pinned ? 'Fijada como post-it en «Hoy» ✿' : 'Ya no está fijada');
 }
 function renderTabs(){
   document.querySelectorAll('.tabs button').forEach(b => { if (b.dataset.v === UI.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -1451,7 +1474,7 @@ document.addEventListener('click', e => {
       const t = toggleTask(id); if (!t) break;
       const row = el.closest('.task, .postit');
       if (row) { row.classList.toggle('done', t.done); el.setAttribute('aria-checked', t.done); el.firstElementChild.innerHTML = t.done ? ic('check', 18, 3) : ''; }
-      toast(t.done ? 'Hecha ✓' : 'Devuelta a Pendientes');
+      toast(t.done ? '¡Hecha! ✿' : 'Devuelta a Pendientes ✦');
       if (row) setTimeout(refresh, 320); else refresh();
       break;
     }
