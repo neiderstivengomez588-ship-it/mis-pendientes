@@ -59,7 +59,118 @@ for perm in ['android.permission.POST_NOTIFICATIONS', 'android.permission.SCHEDU
 with open(manifest, 'w', encoding='utf-8') as f:
     f.write(m)
 
-# 5) Versión: cada compilación aumenta el número para poder actualizar sin desinstalar
+# 5) Widget de post-its para la pantalla de inicio
+import shutil
+JAVA_DIR = os.path.join(ROOT, 'android', 'app', 'src', 'main', 'java', 'app', 'mispendientes', 'tareas')
+os.makedirs(JAVA_DIR, exist_ok=True)
+for f in ('PendientesWidget.java', 'MainActivity.java'):
+    shutil.copy(os.path.join(ROOT, 'android-extra', 'java', f), os.path.join(JAVA_DIR, f))
+
+def write(rel, text):
+    path = os.path.join(RES, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(text)
+
+ANDROID = 'xmlns:android="http://schemas.android.com/apk/res/android"'
+write('drawable/widget_bg.xml', f'''<?xml version="1.0" encoding="utf-8"?>
+<shape {ANDROID} android:shape="rectangle">
+    <gradient android:angle="315" android:startColor="#FFFBF6F1" android:endColor="#FFF9E6E2"/>
+    <corners android:radius="26dp"/>
+</shape>''')
+write('drawable/widget_add.xml', f'''<?xml version="1.0" encoding="utf-8"?>
+<shape {ANDROID} android:shape="oval">
+    <gradient android:angle="315" android:startColor="#FFEDB9B1" android:endColor="#FFC67F8A"/>
+</shape>''')
+POSTITS = {'sg': ('#FFDCE9F8', '#FF93B5DE'), 'mugsa': ('#FFF7E4CD', '#FFD58C67'), 'esp': ('#FFEAE2F9', '#FFB6A4E2'), 'per': ('#FFE2EEDB', '#FFA2C29A')}
+for key, (fill, edge) in POSTITS.items():
+    # Papel pastel con una franja superior más intensa, como cinta adhesiva
+    write(f'drawable/postit_{key}.xml', f'''<?xml version="1.0" encoding="utf-8"?>
+<layer-list {ANDROID}>
+    <item><shape android:shape="rectangle"><solid android:color="{fill}"/><corners android:radius="6dp"/></shape></item>
+    <item android:height="5dp" android:gravity="top"><shape android:shape="rectangle"><solid android:color="{edge}"/><corners android:topLeftRadius="6dp" android:topRightRadius="6dp"/></shape></item>
+</layer-list>''')
+
+cells = ''
+for r in range(3):
+    cells += '\n    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">'
+    for c2 in range(2):
+        i = r * 2 + c2
+        rot = ['-1.6', '1.4', '1.2', '-1.3', '-1.1', '1.5'][i]
+        cells += f'''
+        <LinearLayout android:id="@+id/w_row{i}" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_margin="5dp" android:orientation="vertical" android:padding="10dp" android:paddingTop="12dp"
+            android:rotation="{rot}" android:minHeight="66dp" android:background="@drawable/postit_per" android:visibility="gone">
+            <TextView android:id="@+id/w_badge{i}" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="10sp" android:textStyle="bold" android:textColor="#A4636F"/>
+            <TextView android:id="@+id/w_title{i}" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:textSize="13sp" android:textColor="#3B3236" android:maxLines="3" android:ellipsize="end"/>
+        </LinearLayout>'''
+    cells += '\n    </LinearLayout>'
+
+write('layout/widget_hoy.xml', f'''<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout {ANDROID} android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp" android:background="@drawable/widget_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="4dp" android:paddingEnd="2dp" android:layout_marginBottom="4dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lo importante ✦"
+                android:textSize="19sp" android:textStyle="bold|italic" android:fontFamily="serif" android:textColor="#4A3A40"/>
+            <TextView android:id="@+id/w_sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:textColor="#8C7F84" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+        <TextView android:id="@+id/w_add" android:layout_width="40dp" android:layout_height="40dp" android:gravity="center"
+            android:text="+" android:textSize="24sp" android:textColor="#FFFFFF" android:background="@drawable/widget_add"
+            android:contentDescription="Agregar pendiente"/>
+    </LinearLayout>
+    <TextView android:id="@+id/w_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+        android:padding="14dp" android:text="Nada urgente por hoy ✿" android:textSize="14sp" android:textStyle="italic"
+        android:fontFamily="serif" android:textColor="#8C7F84" android:visibility="gone"/>{cells}
+    <TextView android:id="@+id/w_more" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end"
+        android:paddingEnd="8dp" android:textSize="11sp" android:textStyle="bold" android:textColor="#A4636F" android:visibility="gone"/>
+</LinearLayout>''')
+
+write('xml/widget_hoy_info.xml', f'''<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider {ANDROID}
+    android:minWidth="250dp" android:minHeight="180dp"
+    android:minResizeWidth="180dp" android:minResizeHeight="110dp"
+    android:targetCellWidth="4" android:targetCellHeight="3"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_hoy" android:previewLayout="@layout/widget_hoy"
+    android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen"
+    android:description="@string/widget_desc"/>''')
+write('values/widget_strings.xml', '''<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_desc">Post-its con lo vencido, lo de hoy y tus tareas fijadas</string>
+    <string name="widget_label">Mis pendientes · Post-its</string>
+</resources>''')
+
+with open(manifest, encoding='utf-8') as f:
+    m = f.read()
+if 'PendientesWidget' not in m:
+    receiver = '''
+        <receiver android:name=".PendientesWidget" android:exported="false" android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_hoy_info" />
+        </receiver>
+    </application>'''
+    m = m.replace('</application>', receiver, 1)
+if 'android:scheme="mispendientes"' not in m:
+    deeplink = '''
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mispendientes" />
+            </intent-filter>
+        </activity>'''
+    m = m.replace('</activity>', deeplink, 1)
+with open(manifest, 'w', encoding='utf-8') as f:
+    f.write(m)
+
+# 6) Versión: cada compilación aumenta el número para poder actualizar sin desinstalar
 run = int(os.environ.get('GITHUB_RUN_NUMBER', '1'))
 gradle = os.path.join(ROOT, 'android', 'app', 'build.gradle')
 with open(gradle, encoding='utf-8') as f:

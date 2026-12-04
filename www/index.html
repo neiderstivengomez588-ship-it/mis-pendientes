@@ -351,6 +351,24 @@ h3.lbl{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:17px;col
 .daypanel{border:0;box-shadow:var(--shadow);border-radius:28px;background:rgba(255,255,255,.75)}
 .dp-head h2{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:22px;color:#4A3A40}
 .daypanel .task{box-shadow:0 1px 8px rgba(140,90,100,.07)}
+
+/* Post-its de tareas fijadas */
+.postits{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:10px 2px 6px}
+.postit{position:relative;background:var(--abg);border-radius:6px 6px 14px 6px;padding:16px 12px 12px;min-height:150px;display:flex;flex-direction:column;gap:6px;
+  transform:rotate(var(--rot,0deg));box-shadow:0 10px 18px -8px rgba(120,80,70,.28),0 2px 4px rgba(120,80,70,.08);transition:transform .2s}
+.postit::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.62);
+  box-shadow:0 1px 3px rgba(0,0,0,.06);border-radius:2px}
+.postit:active{transform:rotate(0deg) scale(.98)}
+.postit .pi-top{display:flex;align-items:center;gap:4px;margin:-8px -6px 0 -10px}
+.postit .chk>span{background:rgba(255,255,255,.75);border-color:var(--adot)}
+.postit .pi-area{flex:1;font-size:12px;font-weight:800;color:var(--a);letter-spacing:.02em}
+.postit .pi-pin{width:44px;height:44px;border:0;background:none;color:var(--a);display:grid;place-items:center}
+.postit .pi-title{font-family:"Fraunces",Georgia,serif;font-size:18px;font-weight:600;line-height:1.3;color:#3B3236;flex:1;cursor:pointer;word-break:break-word}
+.postit .pi-meta{display:flex;flex-wrap:wrap;gap:6px}
+.postit .chip{background:rgba(255,255,255,.65)}
+.postit.done{opacity:.55}
+.postit.done .pi-title{text-decoration:line-through;color:var(--done)}
+@media (max-width:520px){.postits{grid-template-columns:1fr 1fr;gap:12px}.postit{min-height:130px}.postit .pi-title{font-size:16px}}
 </style>
 </head>
 <body>
@@ -424,7 +442,14 @@ const LN = PLUG.LocalNotifications || null;
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const STANDALONE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let notifTimer = null, notifState = {display:'', exact:''};
-function scheduleNotifSync(){ if (!LN) return; clearTimeout(notifTimer); notifTimer = setTimeout(syncNotifications, 700); }
+function scheduleNotifSync(){ if (!NATIVE) return; clearTimeout(notifTimer); notifTimer = setTimeout(() => { syncNotifications(); syncWidget(); }, 500); }
+// El widget de post-its lee estos datos (Android guarda Preferences en "CapacitorStorage")
+async function syncWidget(){
+  const Pref = PLUG.Preferences; if (!Pref) return;
+  const tasks = S.tasks.filter(t => !t.done && (t.pinned || t.date)).sort(byDate).slice(0, 200)
+    .map(t => ({t:t.title, a:t.area, d:t.date || '', p:t.pinned}));
+  try { await Pref.set({key:'widget', value:JSON.stringify({tasks})}); } catch (e) {}
+}
 function notifId(str){ let h = 0; for (const ch of String(str)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h) % 800000 + 1000; }
 // Momento (ms) en que debe sonar el recordatorio, usando la hora de Colombia (UTC-5, sin horario de verano)
 function reminderAt(t){
@@ -512,7 +537,11 @@ async function initNative(){
       else if (UI.tab !== 'pend') setTab('pend');
       else App.exitApp();
     });
-    App.addListener('pause', () => flushNote());
+    App.addListener('pause', () => { flushNote(); syncWidget(); });
+    // El botón «+» del widget abre la app con mispendientes://agregar
+    const fromWidget = url => { if (url && /agregar/.test(url)) { closeSheet(); setTimeout(() => openQuickAdd(quickCtx()), 150); } };
+    App.addListener('appUrlOpen', ev => fromWidget(ev && ev.url));
+    try { const l = await App.getLaunchUrl(); fromWidget(l && l.url); } catch (e) {}
     App.addListener('resume', () => { refreshIfNewDay(); checkReminders(); scheduleNotifSync(); });
   }
 }
@@ -810,6 +839,19 @@ function renderTask(t, o={}){
     </div>`}
   </div>`;
 }
+function renderPostit(t, i){
+  const st = status(t);
+  const badge = st === 'over' ? `<span class="badge over"><i></i>Vencido</span>` : st === 'today' ? `<span class="badge today"><i></i>Vence hoy</span>` : t.date ? `<span class="chip">${shortDate(t.date)}</span>` : '';
+  return `<div class="postit a-${t.area}" style="--rot:${[-1.6, 1.3, -0.9][i % 3]}deg" data-tid="${t.id}">
+    <div class="pi-top">
+      <button class="chk" data-act="toggle" data-id="${t.id}" role="checkbox" aria-checked="false" aria-label="Marcar como hecha: ${esc(t.title)}"><span></span></button>
+      <span class="pi-area">${AREAS[t.area].short}${t.tag ? ' · ' + esc(t.tag) : ''}</span>
+      <button class="pi-pin" data-act="pin" data-id="${t.id}" aria-label="Quitar de fijadas" title="Quitar de fijadas">${ic('pin', 18)}</button>
+    </div>
+    <div class="pi-title" data-act="edit" data-id="${t.id}" role="button" tabindex="0">${esc(t.title)}</div>
+    <div class="pi-meta">${badge}${t.time ? `<span class="chip">${ic('clock', 13)} ${fmtTime(t.time)}</span>` : ''}${t.priority === 'alta' ? `<span class="chip prio">${ic('flag', 13)} Alta</span>` : ''}</div>
+  </div>`;
+}
 function section(title, list, cls, hint, cnt){
   if (!list.length && !hint) return '';
   return `<section class="sec ${cls}"><h2>${title} <span class="cnt">${cnt ?? list.length}</span></h2>
@@ -849,7 +891,8 @@ function renderPend(){
     </div>
     ${areaFilter('area', UI.area)}`;
   if (UI.pendView === 'hoy') {
-    h += section(`${ic('pin', 18)} Fijadas`, pin, 'pin', 'Toca el pin de cualquier tarea para verla aquí, aunque no tenga fecha. Puedes fijar hasta 3.', `${pinnedCount()} de 3`);
+    h += `<section class="sec pin"><h2>${ic('pin', 18)} Fijadas <span class="cnt">${pinnedCount()} de 3</span></h2>
+      ${pin.length ? `<div class="postits">${pin.map(renderPostit).join('')}</div>` : '<p class="hint">Toca el pin de cualquier tarea para verla aquí como post-it, aunque no tenga fecha. Puedes fijar hasta 3.</p>'}</section>`;
     if (!over.length && !tod.length) h += `<div class="empty"><b>No hay nada vencido ni para hoy</b>Agrega un pendiente con «+» o revisa la vista «Todos».</div>`;
     h += section(badgeTitle('over', 'Vencidas'), over, 'over');
     h += section(badgeTitle('today', 'Para hoy'), tod, 'today');
@@ -1406,7 +1449,7 @@ document.addEventListener('click', e => {
     case 'area': UI.area = v; renderPend(); break;
     case 'toggle': {
       const t = toggleTask(id); if (!t) break;
-      const row = el.closest('.task');
+      const row = el.closest('.task, .postit');
       if (row) { row.classList.toggle('done', t.done); el.setAttribute('aria-checked', t.done); el.firstElementChild.innerHTML = t.done ? ic('check', 18, 3) : ''; }
       toast(t.done ? 'Hecha ✓' : 'Devuelta a Pendientes');
       if (row) setTimeout(refresh, 320); else refresh();
