@@ -352,6 +352,22 @@ h3.lbl{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:17px;col
 .dp-head h2{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:22px;color:#4A3A40}
 .daypanel .task{box-shadow:0 1px 8px rgba(140,90,100,.07)}
 
+/* Saludo, progreso y acciones suaves */
+.hello{background:rgba(255,255,255,.78);border-radius:24px;box-shadow:var(--shadow);padding:16px 18px;margin:14px 0 6px}
+.hello-t{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:22px;color:#4A3A40}
+.hello-t .fl{color:#E7B6B0;font-style:normal;font-size:18px}
+.hello p{margin:4px 0 10px;color:var(--muted);font-size:15.5px}
+.hello small{color:var(--muted);font-weight:700;font-size:12.5px}
+.prog{height:10px;border-radius:999px;background:#F3E7E3;overflow:hidden;margin-bottom:6px}
+.prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#EDB9B1,#C67F8A);transition:width .4s}
+.fold-actions{display:flex;justify-content:flex-end;margin:-4px 0 2px}
+.fold-actions .btn{color:var(--muted);font-weight:700}
+.tip{display:flex;align-items:center;gap:8px;margin:18px 4px}
+.task.done .tact button{color:#C9B9BD}
+#toast.act{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px}
+.toast-btn{background:rgba(255,255,255,.14);border:0;color:#FFD9D3;font-weight:800;min-height:40px;padding:0 14px;border-radius:12px}
+.switch{margin:4px 0 0}
+
 /* Post-its de tareas fijadas */
 .postits{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:10px 2px 6px}
 .postit{position:relative;background:var(--abg);border-radius:6px 6px 14px 6px;padding:16px 12px 12px;min-height:150px;display:flex;flex-direction:column;gap:6px;
@@ -371,10 +387,7 @@ h3.lbl{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:17px;col
 @media (max-width:520px){.postits{grid-template-columns:1fr 1fr;gap:12px}.postit{min-height:130px}.postit .pi-title{font-size:16px}}
 
 /* ✿ Florecitas y estrellitas ✦ */
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;background-size:260px 260px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23F2CFC9'%3E%3Ccircle cx='40' cy='34' r='5'/%3E%3Ccircle cx='48' cy='40' r='5'/%3E%3Ccircle cx='45' cy='49' r='5'/%3E%3Ccircle cx='35' cy='49' r='5'/%3E%3Ccircle cx='32' cy='40' r='5'/%3E%3C/g%3E%3Ccircle cx='40' cy='42' r='3.4' fill='%23FBE7B8'/%3E%3Cg fill='%23E3DAF5'%3E%3Ccircle cx='190' cy='150' r='4'/%3E%3Ccircle cx='196.5' cy='155' r='4'/%3E%3Ccircle cx='194' cy='162.5' r='4'/%3E%3Ccircle cx='186' cy='162.5' r='4'/%3E%3Ccircle cx='183.5' cy='155' r='4'/%3E%3C/g%3E%3Ccircle cx='190' cy='157' r='2.6' fill='%23FBE7B8'/%3E%3Cpath d='M150 40 Q152 50 162 52 Q152 54 150 64 Q148 54 138 52 Q148 50 150 40Z' fill='%23F4D9A8'/%3E%3Cpath d='M60 190 Q61.5 197 68 198 Q61.5 199 60 206 Q58.5 199 52 198 Q58.5 197 60 190Z' fill='%23F2CFC9'/%3E%3Cpath d='M225 230 Q226 235 231 236 Q226 237 225 242 Q224 237 219 236 Q224 235 225 230Z' fill='%23D9E6F5'/%3E%3Ccircle cx='110' cy='120' r='2' fill='%23EFC6BF'/%3E%3Ccircle cx='240' cy='80' r='1.8' fill='%23D6CBEF'/%3E%3C/svg%3E")}
 .top h1::before{content:"✿ ";font-style:normal;font-size:18px;color:#EDB9B1;vertical-align:2px}
-.sec>h2::after{content:"✧";font-size:13px;color:#E7B6B0;margin-left:2px;font-family:"Nunito",sans-serif}
-.fold>summary::after{content:"✿";font-size:13px;color:#E7B6B0}
 .postit::after{content:"✿";position:absolute;right:10px;bottom:6px;font-size:15px;color:var(--adot);opacity:.85}
 .postit .pi-meta{padding-right:18px}
 .sh-head h2::after{content:" ✦";font-style:normal;font-size:15px;color:#E7B6B0;vertical-align:3px}
@@ -382,13 +395,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 .hoytag::after{content:" ✦";color:#E7B6B0}
 .dp-head h2::after{content:" ✿";font-style:normal;font-size:16px;color:#E7B6B0}
 .note-title::placeholder{color:#D9C9CC}
-.nbchip::after{content:"✿";position:absolute;right:10px;top:4px;font-size:11px;color:var(--adot);opacity:.7}
-.nbchip small{margin-right:10px}
 .tabs button[aria-current=page] .pill{position:relative}
 .tabs button[aria-current=page] .pill::after{content:"✦";position:absolute;top:-5px;right:6px;font-size:10px;color:#E7B6B0}
-.fab::after{content:"✿";position:absolute;top:-6px;right:-4px;font-size:16px;color:#F4C7C0;text-shadow:0 1px 2px rgba(0,0,0,.08)}
-.empty::after{content:"✦ ✿ ✦";display:block;margin-top:8px;color:#E7B6B0;letter-spacing:6px;font-size:13px}
-.task.done .ttl::after{content:" ✿";color:#E7B6B0;text-decoration:none;display:inline-block}
 @keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.85)}}
 .top h1::after{display:inline-block;animation:twinkle 3.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.top h1::after{animation:none}}
@@ -826,9 +834,36 @@ function parseLine(raw){
 
 /* ===================== Avisos ===================== */
 let toastTimer;
-function toast(msg, ms=2400){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+function toast(msg, ms=2400, action){
+  const t = $('#toast');
+  if (action) {
+    t.innerHTML = `<span>${esc(msg)}</span><button class="toast-btn">${esc(action.label)}</button>`;
+    t.classList.add('act');
+    t.querySelector('button').onclick = () => { t.classList.remove('show', 'act'); action.fn(); };
+  } else { t.textContent = msg; t.classList.remove('act'); }
+  t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show', 'act'), ms);
+}
+// Borra tareas (por ejemplo, las ya hechas) con opción de deshacer
+function deleteTasks(ids, msg){
+  flushNote();
+  const set = new Set(ids), removed = S.tasks.filter(t => set.has(t.id));
+  if (!removed.length) return;
+  const noteBackup = new Map();
+  removed.forEach(t => {
+    const n = t.noteLink && getNote(t.noteLink.noteId);
+    if (n && !noteBackup.has(n.id)) noteBackup.set(n.id, n.body);
+    unlinkFromNote(t);
+  });
+  S.tasks = S.tasks.filter(t => !set.has(t.id));
+  if (barTask && set.has(barTask)) hideBar();
+  save(); refresh();
+  toast(msg, 6000, {label:'Deshacer', fn:() => {
+    S.tasks.push(...removed);
+    noteBackup.forEach((body, id) => { const n = getNote(id); if (n) n.body = body; });
+    save(); if (UI.tab === 'notes') renderNotes(); else refresh();
+    toast('Recuperadas ✿');
+  }});
 }
 
 /* ===================== Renderizado general ===================== */
@@ -846,8 +881,8 @@ function renderTask(t, o={}){
   else if (st === 'today') meta += `<span class="badge today"><i></i>Vence hoy</span>`;
   else if (t.date && !o.hideDate) meta += `<span class="chip">${ic('cal', 14)} ${shortDate(t.date)}</span>`;
   if (t.time) meta += `<span class="chip">${ic('clock', 14)} ${fmtTime(t.time)}</span>`;
-  if (t.priority === 'alta') meta += `<span class="chip prio">${ic('flag', 14)} Prioridad alta</span>`;
-  if (t.reminder && !t.done) meta += `<span class="chip">${ic('bell', 14)} ${REMINDERS[t.reminder]}</span>`;
+  if (t.priority === 'alta' && !t.done) meta += `<span class="chip prio">${ic('flag', 14)} Alta</span>`;
+  if (t.reminder && !t.done) meta += `<span class="chip" title="${REMINDERS[t.reminder]}" aria-label="${REMINDERS[t.reminder]}">${ic('bell', 14)}</span>`;
   if (t.done && o.showDone && t.doneDay) meta += `<span class="chip">Hecha ${shortDate(t.doneDay).toLowerCase()}</span>`;
   if (t.noteLink && getNote(t.noteLink.noteId)) meta += `<button class="chip link" data-act="goNote" data-id="${t.id}">${ic('note', 14)} Ver nota</button>`;
   return `<div class="task a-${t.area} ${t.done ? 'done' : ''}" data-tid="${t.id}">
@@ -856,7 +891,7 @@ function renderTask(t, o={}){
       <div class="ttl">${t.pinned && !t.done ? `<span class="pinmark" title="Fijada">${ic('pin', 16)}</span>` : ''}<span>${esc(t.title)}</span></div>
       <div class="meta">${meta}</div>
     </div>
-    ${t.done ? '' : `<div class="tact">
+    ${t.done ? `<div class="tact"><button data-act="delTask" data-id="${t.id}" aria-label="Borrar: ${esc(t.title)}" title="Borrar">${ic('trash', 20)}</button></div>` : `<div class="tact">
       <button class="${t.pinned ? 'on' : ''}" data-act="pin" data-id="${t.id}" aria-pressed="${t.pinned}" aria-label="${t.pinned ? 'Quitar de fijadas' : 'Fijar en Hoy'}" title="${t.pinned ? 'Quitar de fijadas' : 'Fijar en Hoy'}">${ic('pin')}</button>
       <button data-act="resched" data-id="${t.id}" aria-label="Cambiar fecha" title="Cambiar fecha">${ic('resched')}</button>
     </div>`}
@@ -886,19 +921,21 @@ function badgeTitle(kind, text){
 function doneFolds(T, inArea, withHist){
   const doneToday = S.tasks.filter(t => t.done && t.doneDay === T && inArea(t)).sort((a, b) => (b.doneAt || '').localeCompare(a.doneAt || ''));
   let h = `<details class="fold" data-key="openDoneToday" ${UI.openDoneToday ? 'open' : ''}><summary>Hechas hoy <span class="cnt">${doneToday.length}</span></summary>
-    ${doneToday.length ? doneToday.map(t => renderTask(t)).join('') : '<p class="hint">Cuando marques una tarea aparecerá aquí, tachada.</p>'}</details>`;
+    ${doneToday.length ? `<div class="fold-actions"><button class="btn sm ghost" data-act="clearDone" data-v="today">${ic('trash', 16)} Borrar las hechas de hoy</button></div>` + doneToday.map(t => renderTask(t)).join('') : '<p class="hint">Cuando marques una tarea aparecerá aquí, tachada.</p>'}</details>`;
   if (withHist) {
     const hist = S.tasks.filter(t => t.done && t.doneDay !== T && inArea(t)).sort((a, b) => (b.doneDay || '').localeCompare(a.doneDay || '') || (b.doneAt || '').localeCompare(a.doneAt || ''));
     let body = '', last = '';
     hist.slice(0, 200).forEach(t => { if (t.doneDay !== last) { last = t.doneDay; body += `<div class="hgroup">${longDate(t.doneDay)}</div>`; } body += renderTask(t); });
     h += `<details class="fold" data-key="openHist" ${UI.openHist ? 'open' : ''}><summary>Historial <span class="cnt">${hist.length}</span></summary>
-      ${hist.length ? body : '<p class="hint">Aquí verás las tareas completadas en días anteriores.</p>'}</details>`;
+      ${hist.length ? `<div class="fold-actions"><button class="btn sm ghost" data-act="clearDone" data-v="hist">${ic('trash', 16)} Vaciar historial</button></div>` + body : '<p class="hint">Aquí verás las tareas completadas en días anteriores.</p>'}</details>`;
   }
   return h;
 }
 function renderPend(){
   const T = today();
-  const inArea = t => UI.area === 'all' || t.area === UI.area;
+  const isHoy = UI.pendView === 'hoy';
+  // En «Hoy» se ve todo; el filtro por área vive en «Todos» para no recargar la pantalla
+  const inArea = t => isHoy || UI.area === 'all' || t.area === UI.area;
   const open = S.tasks.filter(t => !t.done && inArea(t));
   const pin = open.filter(t => t.pinned).sort(byDate);
   const over = open.filter(t => !t.pinned && t.date && t.date < T).sort(byDate);
@@ -907,18 +944,28 @@ function renderPend(){
   let h = `<div class="pend">
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Vista">
-        <button data-act="pendView" data-v="hoy" aria-pressed="${UI.pendView === 'hoy'}">Hoy<span class="n">${hoyN}</span></button>
-        <button data-act="pendView" data-v="todos" aria-pressed="${UI.pendView === 'todos'}">Todos<span class="n">${open.length}</span></button>
+        <button data-act="pendView" data-v="hoy" aria-pressed="${isHoy}">Hoy<span class="n">${hoyN}</span></button>
+        <button data-act="pendView" data-v="todos" aria-pressed="${!isHoy}">Todos<span class="n">${S.tasks.filter(t => !t.done).length}</span></button>
       </div>
-      ${UI.pendView === 'todos' ? `<button class="switch" data-act="urgentFirst" aria-pressed="${UI.urgentFirst}"><span class="tr"></span>Fijadas y urgentes primero</button>` : ''}
     </div>
-    ${areaFilter('area', UI.area)}`;
-  if (UI.pendView === 'hoy') {
-    h += `<section class="sec pin"><h2>${ic('pin', 18)} Fijadas <span class="cnt">${pinnedCount()} de 3</span></h2>
-      ${pin.length ? `<div class="postits">${pin.map(renderPostit).join('')}</div>` : '<p class="hint">Toca el pin de cualquier tarea para verla aquí como post-it, aunque no tenga fecha. Puedes fijar hasta 3.</p>'}</section>`;
-    if (!over.length && !tod.length) h += `<div class="empty"><b>No hay nada vencido ni para hoy</b>Agrega un pendiente con «+» o revisa la vista «Todos».</div>`;
-    h += section(badgeTitle('over', 'Vencidas'), over, 'over');
-    h += section(badgeTitle('today', 'Para hoy'), tod, 'today');
+    ${isHoy ? '' : `${areaFilter('area', UI.area)}<button class="switch" data-act="urgentFirst" aria-pressed="${UI.urgentFirst}"><span class="tr"></span>Fijadas y urgentes primero</button>`}`;
+  if (isHoy) {
+    const doneT = S.tasks.filter(t => t.done && t.doneDay === T).length, total = doneT + hoyN;
+    const hour = +new Intl.DateTimeFormat('en-US', {timeZone:TZ, hour:'numeric', hourCycle:'h23'}).format(new Date());
+    const hi = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
+    const msg = !hoyN ? (doneT ? '¡Terminaste todo lo de hoy! Mereces un descanso.' : 'Todo en calma por hoy. Disfruta el día.')
+      : hoyN === 1 ? 'Solo tienes 1 cosa para hoy. Tú puedes.' : `Tienes ${hoyN} cosas para hoy. Una a la vez.`;
+    h += `<div class="hello"><div class="hello-t">${hi} <span class="fl">✿</span></div><p>${msg}</p>
+      ${total ? `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${doneT}"><i style="width:${Math.round(doneT / total * 100)}%"></i></div><small>${doneT} de ${total} listas hoy</small>` : ''}</div>`;
+    if (pin.length) h += `<section class="sec pin"><h2>${ic('pin', 18)} Fijadas <span class="cnt">${pin.length} de 3</span></h2><div class="postits">${pin.map(renderPostit).join('')}</div></section>`;
+    h += section('Para hoy', tod, 'today');
+    if (over.length) {
+      const showAll = UI.moreOver || over.length <= 3;
+      h += `<section class="sec over"><h2>${badgeTitle('over', 'Pendientes de días anteriores')} <span class="cnt">${over.length}</span></h2>
+        ${(showAll ? over : over.slice(0, 3)).map(t => renderTask(t)).join('')}
+        ${showAll ? '' : `<button class="btn sm ghost block" data-act="moreOver">Ver las ${over.length - 3} restantes</button>`}</section>`;
+    }
+    if (!pin.length) h += `<p class="hint tip">${ic('pin', 16)} Consejo: toca el pin de una tarea para tenerla a la vista como post-it.</p>`;
     h += doneFolds(T, inArea, false);
   } else {
     if (!open.length) h += `<div class="empty"><b>Sin pendientes abiertos</b>Toca «+» para agregar uno.</div>`;
@@ -1479,6 +1526,14 @@ document.addEventListener('click', e => {
       break;
     }
     case 'edit': openEdit(id); break;
+    case 'delTask': deleteTasks([id], 'Tarea borrada'); break;
+    case 'moreOver': UI.moreOver = true; renderPend(); break;
+    case 'clearDone': {
+      const T = today(), inArea = t => UI.pendView === 'hoy' || UI.area === 'all' || t.area === UI.area;
+      const ids = S.tasks.filter(t => t.done && inArea(t) && (v === 'today' ? t.doneDay === T : t.doneDay !== T)).map(t => t.id);
+      deleteTasks(ids, v === 'today' ? `${ids.length} hecha${ids.length === 1 ? '' : 's'} borrada${ids.length === 1 ? '' : 's'}` : 'Historial vaciado');
+      break;
+    }
     case 'pin': togglePin(id); break;
     case 'resched': openResched(id); break;
     case 'goNote': { const t = getTask(id); if (t && t.noteLink) openNote(t.noteLink.noteId, t.id); break; }
