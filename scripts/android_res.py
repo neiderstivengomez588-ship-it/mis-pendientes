@@ -6,8 +6,8 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'android', 'app', 'src', 'main', 'res')
 ICON = Image.open(os.path.join(ROOT, 'www', 'icon-512.png')).convert('RGBA')
-BG_DARK = '#2B3340'
-BG_LIGHT = (246, 245, 241, 255)
+BG_DARK = '#E9BAB2'
+BG_LIGHT = (251, 246, 241, 255)
 
 # 1) Iconos del lanzador (todas las densidades, conservando el tamaño de la plantilla)
 for path in glob.glob(os.path.join(RES, 'mipmap-*', 'ic_launcher*.png')):

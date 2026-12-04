@@ -2,14 +2,14 @@
   "appId": "app.mispendientes.tareas",
   "appName": "Mis pendientes",
   "webDir": "www",
-  "backgroundColor": "#F6F5F1",
+  "backgroundColor": "#FBF6F1",
   "android": {
     "adjustMarginsForEdgeToEdge": "force"
   },
   "plugins": {
     "LocalNotifications": {
       "smallIcon": "ic_stat_notify",
-      "iconColor": "#2B3340"
+      "iconColor": "#A4636F"
     }
   }
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6F5F1">
+<meta name="theme-color" content="#FBF6F1">
 <title>Mis pendientes</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -240,6 +240,117 @@ main{padding:12px 16px calc(var(--tabh) + 100px);max-width:1280px;margin:0 auto}
   .daypanel{padding:12px 8px}
   .dp-head .btn{width:100%}
 }
+
+/* ============ Tema estético: crema, rosa empolvado y pasteles ============ */
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/nunito.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+:root{
+  --bg:#FBF6F1;--surface:#FFFFFF;--ink:#3B3236;--muted:#8C7F84;--line:#F1E7E1;--focus:#B0707B;
+  --dark:#A4636F;--rose:#E7B6B0;--rose-soft:#F8E6E2;--shadow:0 2px 14px rgba(140,90,100,.08);
+  --sg:#3F6A9E;--sg-bg:#E7EFF9;--sg-dot:#93B5DE;
+  --mu:#A3502F;--mu-bg:#F7E9DA;--mu-dot:#D58C67;
+  --es:#6A55A4;--es-bg:#F0EAFA;--es-dot:#B6A4E2;
+  --pe:#51744A;--pe-bg:#E8F1E4;--pe-dot:#A2C29A;
+  --done:#A69DA0;--done-bg:#F4F0EE;--radius:20px;--tabh:64px;
+}
+html,body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:
+  radial-gradient(1200px 600px at 100% -10%, #F9E3DF 0%, rgba(249,227,223,0) 60%),
+  radial-gradient(900px 500px at -10% 110%, #EEE8F8 0%, rgba(238,232,248,0) 55%),
+  var(--bg);background-attachment:fixed;min-height:100vh}
+.top{background:rgba(251,246,241,.82);border-bottom:0;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:12px;flex-wrap:wrap;row-gap:0}
+.top h1{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:27px;letter-spacing:-.01em;color:#4A3A40}
+.top h1::after{content:" ✦";font-style:normal;font-size:16px;color:var(--rose);vertical-align:super}
+.top .date{font-size:14px;color:var(--muted);font-weight:600}
+.iconbtn{border:0;background:var(--surface);box-shadow:var(--shadow);border-radius:16px}
+main{padding-bottom:calc(var(--tabh) + 120px)}
+
+/* Barra de pestañas flotante */
+.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:0;border-radius:28px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(140,90,100,.16);padding-bottom:0;max-width:640px;margin:0 auto}
+.tabs button{font-weight:700;font-size:12.5px}
+.tabs button[aria-current=page]{color:var(--dark)}
+.tabs button[aria-current=page] .pill{background:var(--rose-soft)}
+.fab{bottom:calc(var(--tabh) + 26px + env(safe-area-inset-bottom));border-radius:50%;width:62px;height:62px;background:linear-gradient(145deg,#EDB9B1 0%,#C67F8A 100%);box-shadow:0 10px 24px rgba(198,127,138,.42)}
+.selbar{bottom:calc(var(--tabh) + 22px + env(safe-area-inset-bottom));border:0;border-radius:22px;box-shadow:0 10px 30px rgba(140,90,100,.18)}
+#toast{background:#4A3A40;border-radius:18px;bottom:calc(var(--tabh) + 100px)}
+
+/* Controles */
+.seg{background:rgba(255,255,255,.7);border-radius:999px;box-shadow:var(--shadow)}
+.seg button{border-radius:999px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--rose-soft);color:var(--dark);box-shadow:none}
+.fchip{border:0;background:rgba(255,255,255,.85);box-shadow:var(--shadow);font-weight:700}
+.fchip.on{box-shadow:inset 0 0 0 1.5px var(--a,var(--dark))}
+.btn{border:0;background:var(--surface);box-shadow:var(--shadow);border-radius:16px;font-weight:700}
+.btn.primary{background:linear-gradient(145deg,#C98591 0%,#A4636F 100%);box-shadow:0 6px 16px rgba(164,99,111,.3)}
+.btn.danger{box-shadow:inset 0 0 0 1.5px #F0C9C4;background:#FFF8F7}
+.btn.ghost{box-shadow:none}
+.switch[aria-pressed=true] .tr{background:var(--dark)}
+
+/* Secciones y tareas */
+.sec>h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:19px;color:#4A3A40}
+.sec>h2 .cnt{font-family:"Nunito",sans-serif;font-size:14px}
+.badge{font-family:"Nunito",sans-serif}
+.task{border:0;border-left:0;box-shadow:var(--shadow);border-radius:var(--radius);padding:8px 6px 8px 8px;position:relative;overflow:hidden}
+.task::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--adot)}
+.chk>span{border-radius:50%;border:2px solid #DCC9CC;width:28px;height:28px}
+.task.done{background:rgba(255,255,255,.7)}
+.task.done::before{background:#DDD6D8}
+.ttl{font-weight:600;color:#3B3236}
+.chip{font-weight:700;background:#F6F0EC}
+.chip.prio{background:#FBE9EA;color:#A0404F}
+.tact button{color:#B9A9AE}
+.tact button.on{color:#C67F8A}
+.ttl .pinmark{color:#C67F8A}
+.fold{border-top:1px dashed #EADCD6}
+.fold>summary{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:17px;color:#4A3A40}
+.fold>summary .cnt{font-family:"Nunito",sans-serif}
+.empty{border:0;background:rgba(255,255,255,.7);box-shadow:var(--shadow);border-radius:24px}
+.empty b{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:18px;font-weight:600;color:#4A3A40}
+.empty b::before{content:"✿ ";color:var(--rose);font-style:normal}
+
+/* Hojas */
+.panel{border-radius:28px 28px 0 0;background:#FFFCFA}
+@media (min-width:700px){.panel{border-radius:28px}}
+.sh-head h2{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:23px;color:#4A3A40}
+.sh-foot{background:#FFFCFA}
+.ctx{background:var(--rose-soft);border-radius:16px}
+.in{border:1.5px solid #EFE3DE;border-radius:16px;background:#fff}
+.in:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(231,182,176,.3)}
+.achip,.tchip,.mini{border:1.5px solid #EFE3DE;font-weight:700}
+.tchip.on{background:var(--sg-bg);color:var(--sg);border-color:var(--sg-dot)}
+.mini.on{background:var(--rose-soft);color:var(--dark);border-color:var(--rose)}
+.pvrow{border:0;border-left:0;box-shadow:var(--shadow);background:#fff;border-radius:20px;position:relative}
+.pvrow::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--adot)}
+.menu-item{border:0;box-shadow:var(--shadow);border-radius:18px}
+.menu-item svg{color:var(--dark)}
+h3.lbl{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:17px;color:#4A3A40;font-weight:600}
+
+/* Cuadernos */
+.nbchip{border:0;border-left:0;box-shadow:var(--shadow);border-radius:18px;position:relative;overflow:hidden;padding-left:16px}
+.nbchip::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--adot)}
+.nbchip.on{box-shadow:inset 0 0 0 1.5px var(--adot)}
+.nsearch{border:0;box-shadow:var(--shadow);border-radius:18px}
+.nitem{border:0;border-left:0;box-shadow:var(--shadow);border-radius:20px;position:relative;overflow:hidden;padding-left:18px}
+.nitem::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--adot)}
+.nitem .nt{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:17px}
+.nitem.on{box-shadow:inset 0 0 0 1.5px var(--adot)}
+.editor{border:0;box-shadow:var(--shadow);border-radius:28px;background:#FFFEFC}
+.note-title{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:30px;color:#4A3A40}
+.note-date input{border:1.5px solid #EFE3DE;border-radius:12px}
+.note-body{line-height:1.8}
+
+/* Calendario */
+.calnav h2{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:21px;color:#4A3A40;text-transform:none}
+.wday,.mday{border:0;box-shadow:var(--shadow);border-radius:18px}
+.mday{border-radius:14px}
+.today .dnum{background:linear-gradient(145deg,#EDB9B1 0%,#C67F8A 100%);color:#fff}
+.hoytag{color:var(--dark)}
+.sel{box-shadow:inset 0 0 0 2px var(--rose),var(--shadow);background:#FFF9F7}
+.witem{border-left:0;border-radius:8px;padding:3px 7px}
+.daypanel{border:0;box-shadow:var(--shadow);border-radius:28px;background:rgba(255,255,255,.75)}
+.dp-head h2{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:22px;color:#4A3A40}
+.daypanel .task{box-shadow:0 1px 8px rgba(140,90,100,.07)}
 </style>
 </head>
 <body>
