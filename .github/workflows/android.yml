@@ -1,0 +1,57 @@
+name: Compilar APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund
+
+      - name: Crear proyecto Android
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Iconos, permisos y versión
+        run: |
+          pip install --quiet pillow
+          python scripts/android_res.py
+
+      - name: Compilar
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Firmar APK
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          echo "$KS_B64" | base64 -d > firma.jks
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk alineado.apk
+          "$BT/apksigner" sign --ks firma.jks --ks-pass env:KS_PASS --key-pass env:KS_PASS --ks-key-alias mispendientes --out MisPendientes.apk alineado.apk
+          "$BT/apksigner" verify MisPendientes.apk
+          rm firma.jks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MisPendientes-apk
+          path: MisPendientes.apk
